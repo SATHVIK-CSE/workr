@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ef">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Work US — People directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Work US home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-word">WORK<span>US</span></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Directory sections">
+        <button class="nav-item is-active" type="button" data-view="workers" aria-current="page">
+          <span class="nav-icon people-icon" aria-hidden="true">♙</span>
+          <span>Workers</span>
+          <span class="nav-count" id="worker-nav-count">0</span>
+        </button>
+        <button class="nav-item" type="button" data-view="owners">
+          <span class="nav-icon building-icon" aria-hidden="true">▦</span>
+          <span>Owners</span>
+          <span class="nav-count" id="owner-nav-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="network-card">
+          <span class="network-dot"></span>
+          <div>
+            <strong>Your network</strong>
+            <small><span id="network-count">0</span> people and growing</small>
+          </div>
+        </div>
+        <div class="sidebar-foot"><span class="foot-icon">✳</span> Built for good work.</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-word">WORK<span>US</span></span>
+        </div>
+        <div class="topbar-crumb"><span class="crumb-home">Workspace</span><span class="crumb-slash">/</span><span id="crumb-current">Workers</span></div>
+        <div class="topbar-right">
+          <span class="online-status"><span></span> DIRECTORY LIVE</span>
+          <button class="avatar-button" type="button" aria-label="Your profile">A</button>
+        </div>
+      </header>
+
+      <section class="content-wrap" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> WORK US DIRECTORY</div>
+            <h1 id="page-title">People who make<br class="title-break"> work happen.</h1>
+            <p class="page-intro">Find the right people for the next job, team, or opportunity.</p>
+          </div>
+          <button class="primary-button" id="open-signup" type="button">
+            <span class="plus-symbol" aria-hidden="true">+</span>
+            <span>Join Work US</span>
+          </button>
+        </div>
+
+        <div class="stats-strip" aria-label="Directory totals">
+          <div class="stat-block">
+            <span class="stat-label">IN THE NETWORK</span>
+            <strong class="stat-number" id="total-count">0</strong>
+            <span class="stat-note"><span class="stat-spark">↗</span> profiles and counting</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-label">WORKERS</span>
+            <strong class="stat-number" id="worker-count">0</strong>
+            <span class="stat-note">ready to get to work</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-label">OWNERS</span>
+            <strong class="stat-number" id="owner-count">0</strong>
+            <span class="stat-note">building great teams</span>
+          </div>
+          <div class="stat-art" aria-hidden="true">
+            <span class="art-circle art-circle-one"></span><span class="art-circle art-circle-two"></span><span class="art-spark">✳</span>
+          </div>
+        </div>
+
+        <div class="directory-heading">
+          <div>
+            <div class="section-kicker">PEOPLE DIRECTORY <span class="kicker-dot">•</span> <span id="section-number">01</span></div>
+            <h2 id="section-title">Meet the workers</h2>
+            <p class="section-subtitle" id="section-subtitle">Skilled people, ready for their next opportunity.</p>
+          </div>
+          <div class="view-switch" role="tablist" aria-label="Choose a directory">
+            <button class="view-tab is-selected" type="button" role="tab" aria-selected="true" data-view="workers">Workers</button>
+            <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="owners">Owners</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <label class="search-box" for="directory-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="directory-search" type="search" autocomplete="off" placeholder="Search worker names" aria-label="Search worker names">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="result-count"><span id="result-count">0</span> <span id="result-label">workers</span></div>
+        </div>
+
+        <div class="list-header">
+          <span>PROFILE</span>
+          <span>LOCATION</span>
+          <span id="detail-column-title">SPECIALTY</span>
+          <span>STATUS</span>
+          <span></span>
+        </div>
+        <div class="profile-list" id="profile-list" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-mark">⌕</div>
+          <h3 id="empty-title">No matches yet</h3>
+          <p id="empty-copy">Try another name or add someone to the network.</p>
+          <button type="button" class="text-button" id="empty-join">Add a profile <span>↗</span></button>
+        </div>
+        <footer class="list-footer"><span>Showing <strong id="footer-visible">0</strong> of <strong id="footer-total">0</strong> profiles</span><span class="footer-spark">✳</span></footer>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="dialog-title">
+    <form id="signup-form">
+      <div class="dialog-topline"><span class="dialog-kicker">JOIN THE NETWORK</span><button type="button" class="close-button" id="close-signup" aria-label="Close">×</button></div>
+      <h2 id="dialog-title">Let’s get to work.</h2>
+      <p class="dialog-description">Create a profile and show up in the Work US directory.</p>
+
+      <label class="field-label" for="profile-type">I’m joining as</label>
+      <div class="role-select-wrap">
+        <select id="profile-type" name="type">
+          <option value="worker">A worker</option>
+          <option value="owner">An owner</option>
+        </select>
+        <span aria-hidden="true">⌄</span>
+      </div>
+
+      <div class="form-grid">
+        <label class="field-group field-wide"><span class="field-label">Full name</span><input name="name" type="text" placeholder="e.g. Jordan Lee" required maxlength="60" autocomplete="name"></label>
+        <label class="field-group"><span class="field-label">City or area</span><input name="location" type="text" placeholder="e.g. Austin, TX" required maxlength="60" autocomplete="address-level2"></label>
+        <label class="field-group"><span class="field-label" id="detail-label">Main skill</span><input name="detail" id="detail-input" type="text" placeholder="e.g. Electrical work" required maxlength="80"></label>
+        <label class="field-group field-wide"><span class="field-label">Email address</span><input name="email" type="email" placeholder="you@example.com" required maxlength="100" autocomplete="email"></label>
+      </div>
+      <button class="primary-button submit-button" type="submit"><span>Create my profile</span><span aria-hidden="true">↗</span></button>
+      <p class="privacy-note"><span>✳</span> Your profile is saved on this device.</p>
+    </form>
+  </dialog>
+</body>
+</html>

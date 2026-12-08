@@ -1,0 +1,18 @@
+{
+  "name": "Work US — People Directory",
+  "short_name": "Work US",
+  "description": "Find workers and owners in the Work US network.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfbf8",
+  "theme_color": "#f4f4ef",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
